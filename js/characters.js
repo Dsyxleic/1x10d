@@ -1,4 +1,5 @@
 let CHAR_CACHE = [];
+let CHAR_SORT_MODE = "custom";
 
 async function loadCharacters() {
   const grid = document.getElementById("character-grid");
@@ -13,13 +14,26 @@ async function loadCharacters() {
   }
 
   CHAR_CACHE = data || [];
+  renderCharacterGrid();
+}
+
+function sortedChars() {
+  const list = [...CHAR_CACHE];
+  if (CHAR_SORT_MODE === "name") {
+    list.sort((a, b) => a.name.localeCompare(b.name, "es"));
+  }
+  return list;
+}
+
+function renderCharacterGrid() {
+  const grid = document.getElementById("character-grid");
 
   if (CHAR_CACHE.length === 0) {
     grid.innerHTML = `<p class="dim">Todavía no hay personajes. Añade el primero arriba.</p>`;
     return;
   }
 
-  grid.innerHTML = CHAR_CACHE
+  grid.innerHTML = sortedChars()
     .map(
       (c) => `
       <div class="char-card panel" data-id="${c.id}" style="--card-accent:${c.color_bg};">
@@ -61,7 +75,6 @@ async function saveNewCharacter() {
   const name = document.getElementById("new-name").value.trim();
   const subtype = document.getElementById("new-subtype").value.trim();
   const role = document.getElementById("new-role").value.trim();
-  const element = document.getElementById("new-element").value;
   const colorBg = document.getElementById("new-color-bg").value;
   const colorText = document.getElementById("new-color-text").value;
   const linkUrl = document.getElementById("new-link").value.trim();
@@ -94,7 +107,6 @@ async function saveNewCharacter() {
     name,
     subtype,
     role,
-    element: element || null,
     color_bg: colorBg,
     color_text: colorText,
     avatar_url: avatarUrl,
@@ -113,7 +125,6 @@ async function saveNewCharacter() {
   document.getElementById("new-name").value = "";
   document.getElementById("new-subtype").value = "";
   document.getElementById("new-role").value = "";
-  document.getElementById("new-element").value = "";
   document.getElementById("new-link").value = "";
   fileInput.value = "";
   await loadCharacters();
@@ -173,22 +184,6 @@ async function openCharModal(id) {
           <div>
             <label>Rol</label>
             <input id="edit-role" value="${escapeHtml(c.role || "")}" />
-          </div>
-          <div>
-            <label>Elemento</label>
-            <select id="edit-element">
-              <option value="">— Sin especificar —</option>
-              <option value="physical" ${c.element === "physical" ? "selected" : ""}>Physical</option>
-              <option value="gun" ${c.element === "gun" ? "selected" : ""}>Gun</option>
-              <option value="fire" ${c.element === "fire" ? "selected" : ""}>Fire</option>
-              <option value="ice" ${c.element === "ice" ? "selected" : ""}>Ice</option>
-              <option value="electric" ${c.element === "electric" ? "selected" : ""}>Electric</option>
-              <option value="wind" ${c.element === "wind" ? "selected" : ""}>Wind</option>
-              <option value="psychokinesis" ${c.element === "psychokinesis" ? "selected" : ""}>Psychokinesis</option>
-              <option value="nuclear" ${c.element === "nuclear" ? "selected" : ""}>Nuclear</option>
-              <option value="bless" ${c.element === "bless" ? "selected" : ""}>Bless</option>
-              <option value="curse" ${c.element === "curse" ? "selected" : ""}>Curse</option>
-            </select>
           </div>
           <div>
             <label>Color de fondo</label>
@@ -255,7 +250,6 @@ async function openCharModal(id) {
         name,
         subtype: document.getElementById("edit-subtype").value.trim(),
         role: document.getElementById("edit-role").value.trim(),
-        element: document.getElementById("edit-element").value || null,
         color_bg: document.getElementById("edit-color-bg").value,
         color_text: document.getElementById("edit-color-text").value,
         link_url: document.getElementById("edit-link-url").value.trim() || null,
@@ -348,6 +342,14 @@ document.addEventListener("DOMContentLoaded", () => {
     document.getElementById("add-character-panel").classList.toggle("hidden");
   });
   document.getElementById("save-character-btn").addEventListener("click", saveNewCharacter);
+
+  document.querySelectorAll("#char-sort-toggle .chip").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      CHAR_SORT_MODE = btn.dataset.sort;
+      document.querySelectorAll("#char-sort-toggle .chip").forEach((b) => b.classList.toggle("is-active", b === btn));
+      renderCharacterGrid();
+    });
+  });
 
   MenheraAuth.onChange(() => loadCharacters());
 });

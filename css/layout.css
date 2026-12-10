@@ -177,7 +177,7 @@ body:not([data-public-page]) {
   width: 64px;
   height: 4px;
   border-radius: 4px;
-  background: linear-gradient(90deg, var(--red), var(--red-glow));
+  background: var(--red);
   box-shadow: 0 0 14px rgba(224,57,59,0.55);
 }
 .page-hero p {

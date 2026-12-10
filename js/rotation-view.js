@@ -4,6 +4,14 @@ function escapeHtml(s) {
   }[c]));
 }
 
+function hexToRgbaRV(hex, alpha) {
+  const h = hex.replace("#", "");
+  const r = parseInt(h.substring(0, 2), 16);
+  const g = parseInt(h.substring(2, 4), 16);
+  const b = parseInt(h.substring(4, 6), 16);
+  return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+}
+
 async function loadRotation() {
   const params = new URLSearchParams(window.location.search);
   const id = params.get("id");
@@ -34,11 +42,20 @@ async function loadRotation() {
     const { data: c } = await sb.from("characters").select("name").eq("id", r.dps_character_id).single();
     if (c) metaParts.push(`DPS: ${c.name}`);
   }
+  if (r.points) metaParts.push(`Puntos: ${Number(r.points).toLocaleString("es-ES")}`);
   document.getElementById("rv-meta").textContent = metaParts.join("   //   ");
 
   if (r.notes) {
     document.getElementById("rv-notes").classList.remove("hidden");
     document.getElementById("rv-notes").innerHTML = `<strong>Notas:</strong> ${escapeHtml(r.notes)}`;
+  }
+
+  if (r.screenshot_url) {
+    document.getElementById("rv-screenshot").classList.remove("hidden");
+    document.getElementById("rv-screenshot").innerHTML = `
+      <strong>Captura de resultado</strong>
+      <div style="margin-top:8px;"><img src="${r.screenshot_url}" style="max-width:320px; max-height:400px; object-fit:contain; border-radius:6px; border:1px solid var(--line);" /></div>
+    `;
   }
 
   const grid0 = r.grid || {};
@@ -83,6 +100,41 @@ async function loadRotation() {
   const charMap = {};
   (chars || []).forEach((c) => (charMap[c.id] = c));
 
+  if (allCharIds.size) {
+    const { data: charNotes } = await sb.from("notes").select("*").in("character_id", [...allCharIds]);
+    const notesByChar = {};
+    (charNotes || []).forEach((n) => {
+      if (!notesByChar[n.character_id]) notesByChar[n.character_id] = [];
+      notesByChar[n.character_id].push(n);
+    });
+
+    const charsWithNotes = [...allCharIds].filter((id) => notesByChar[id]?.length);
+    if (charsWithNotes.length) {
+      document.getElementById("rv-char-notes").classList.remove("hidden");
+      document.getElementById("rv-char-notes").innerHTML = `
+        <strong>Notas de personajes</strong>
+        <div style="margin-top:10px; display:flex; flex-direction:column; gap:12px;">
+          ${charsWithNotes
+            .map((id) => {
+              const c = charMap[id];
+              const list = notesByChar[id];
+              return `
+                <div>
+                  <div style="font-family:var(--f-mono); font-size:12px; color:var(--red-glow); margin-bottom:4px;">
+                    ${c && c.avatar_url ? `<img src="${c.avatar_url}" class="th-avatar" />` : ""}${escapeHtml(c ? c.name : "")}
+                  </div>
+                  ${list
+                    .map((n) => `<div style="font-size:13px; margin-bottom:6px;"><em>${escapeHtml(n.title || "Sin título")}</em>${n.content ? " — " + escapeHtml(n.content) : ""}</div>`)
+                    .join("")}
+                </div>
+              `;
+            })
+            .join("")}
+        </div>
+      `;
+    }
+  }
+
   let entryPersonaMap = {};
   if (allPersonaIds.size) {
     const { data: entryPersonas } = await sb.from("personas").select("*").in("id", [...allPersonaIds]);
@@ -90,17 +142,28 @@ async function loadRotation() {
   }
 
   let actionIconMap = {}; // "characterId||label" -> icon_url
+  let slotIndexMap = {}; // "id||label" -> posición de la skill en su lista
   if (allCharIds.size) {
-    const { data: actions } = await sb.from("character_actions").select("*").in("character_id", [...allCharIds]);
-    (actions || []).forEach((a) => { if (a.icon_url) actionIconMap[`${a.character_id}||${a.label}`] = a.icon_url; });
+    const { data: actions } = await sb.from("character_actions").select("*").in("character_id", [...allCharIds]).order("sort_order");
+    const perChar = {};
+    (actions || []).forEach((a) => {
+      if (a.icon_url) actionIconMap[`${a.character_id}||${a.label}`] = a.icon_url;
+      perChar[a.character_id] = perChar[a.character_id] || 0;
+      slotIndexMap[`${a.character_id}||${a.label}`] = perChar[a.character_id]++;
+    });
   }
   let personaSkillIconMap = {}; // "personaId||label" -> icon_url
   if (allPersonaIds.size) {
-    const { data: pskills } = await sb.from("persona_skills").select("*").in("persona_id", [...allPersonaIds]);
-    (pskills || []).forEach((s) => { if (s.icon_url) personaSkillIconMap[`${s.persona_id}||${s.label}`] = s.icon_url; });
+    const { data: pskills } = await sb.from("persona_skills").select("*").in("persona_id", [...allPersonaIds]).order("sort_order");
+    const perPersona = {};
+    (pskills || []).forEach((s) => {
+      if (s.icon_url) personaSkillIconMap[`${s.persona_id}||${s.label}`] = s.icon_url;
+      perPersona[s.persona_id] = perPersona[s.persona_id] || 0;
+      slotIndexMap[`${s.persona_id}||${s.label}`] = perPersona[s.persona_id]++;
+    });
   }
 
-  const TAG_COLORS = { hl: "#e8c34a", navi: "#9fe6a0", teurgia: "#9fd0f0", miku: "#39c5bb", extra: "#c99ee8" };
+  const TAG_COLORS = { hl: "#e8c34a", navi: "#9fe6a0", teurgia: "#9fd0f0", miku: "#39c5bb", extra: "#c99ee8", kotone: "#ff8fb3", red: "#e0393b" };
 
   const colWidthPct = (100 / grid.columns.length).toFixed(3);
 
@@ -122,11 +185,11 @@ async function loadRotation() {
 
   (grid.turns || []).forEach((turn, turnIdx) => {
     const turnColor = turn.tag ? TAG_COLORS[turn.tag] : null;
-    const rowStyle = turnColor ? ` style="background:${turnColor}1a;"` : "";
+    const rowStyle = turnColor ? ` style="background:${turnColor}29;"` : "";
     const turnCellStyle = turnColor ? `background:${turnColor}4d; color:${turnColor};` : "color:var(--red-glow);";
 
     html += `<tr${rowStyle}>`;
-    html += `<td class="export-turn-td" style="${turnCellStyle}">${turnIdx + 1}</td>`;
+    html += `<td class="export-turn-td" style="${turnCellStyle}">T${turnIdx + 1}</td>`;
 
     turn.cells.forEach((cell, colIdx) => {
       const columnCharId = grid.columns[colIdx];
@@ -137,7 +200,8 @@ async function loadRotation() {
       const actionsHtml = cell
         .map((entry) => {
           const color = entry?.tag ? TAG_COLORS[entry.tag] : null;
-          const lineStyle = color ? `background:${color}2e; color:${color}; font-weight:600;` : "";
+          const lineStyle = color ? `background:${color}29; border-left-color:${color};` : "";
+          const extraBadge = entry.tag === "extra" ? `<span class="cell-badge">EXTRA</span>` : "";
           const entryCharId = entry.characterId || columnCharId;
           const entryChar = charMap[entryCharId];
           const isWonderEntry = entryChar && entryChar.name.trim().toLowerCase() === "wonder";
@@ -151,7 +215,15 @@ async function loadRotation() {
               : actionIconMap[`${entryChar?.id}||${entry.actionLabel}`];
           }
           const skillIconImg = skillIconUrl ? `<img src="${skillIconUrl}" class="td-skill-icon" />` : "";
-          return `<div class="cell-action" style="${lineStyle}">${avatarImg}${skillIconImg}${escapeHtml(entry.actionLabel || "")}</div>`;
+          let slotText = "";
+          if (entry.actionLabel) {
+            const key = isWonderEntry ? `${entry.personaId}||${entry.actionLabel}` : `${entryChar?.id}||${entry.actionLabel}`;
+            const idx = slotIndexMap[key];
+            slotText = /highlight/i.test(entry.actionLabel) ? "HL" : idx !== undefined && idx < 3 ? `S${idx + 1}` : "";
+          }
+          const slotBadge = slotText ? `<span class="cell-slot ${slotText === "HL" ? "is-hl" : ""}">${slotText}</span>` : "";
+          const guestAvatar = avatarImg ? avatarImg.replace('class="td-avatar"', 'class="cell-guest-avatar"') : "";
+          return `<div class="cell-row ${guestAvatar ? "has-guest" : ""}">${guestAvatar}<div class="cell-action" style="${lineStyle}">${slotBadge}${skillIconImg}<span class="cell-name">${escapeHtml(entry.actionLabel || "")}</span>${extraBadge}</div></div>`;
         })
         .join("");
       html += `<td>${actionsHtml}</td>`;

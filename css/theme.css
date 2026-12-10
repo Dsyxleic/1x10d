@@ -2,25 +2,25 @@
 
 :root {
   /* -- Color -- */
-  --void:        #141217;   /* fondo, casi negro pero no puro */
-  --panel:       #1c1a20;   /* paneles / tarjetas */
-  --panel-raised:#242128;   /* paneles elevados */
-  --line:        #322e36;   /* bordes sutiles */
+  --void:        #0e0e10;   /* fondo, casi negro pero no puro */
+  --panel:       #17171a;   /* paneles / tarjetas */
+  --panel-raised:#1f1f23;   /* paneles elevados */
+  --line:        #2c2c31;   /* bordes sutiles */
   --red:         #e0393b;   /* acento primario: rojo vivo */
   --red-deep:    #7a1518;   /* rojo profundo */
   --red-glow:    #ff6b64;   /* rojo-coral brillante, hover/highlight */
-  --static:      #4a444e;   /* gris estática */
-  --bone:        #f1ece7;   /* texto principal */
-  --bone-dim:    #a89fac;   /* texto secundario */
+  --static:      #3d3d44;   /* gris estática */
+  --bone:        #f4f4f5;   /* texto principal */
+  --bone-dim:    #a1a1aa;   /* texto secundario */
   --gold:        #f0a336;   /* acento cálido secundario (ámbar) */
 
   /* -- Type -- */
   --f-display: 'Inter', system-ui, sans-serif;
-  --f-mono:    'VT323', monospace;
+  --f-mono:    'Inter', system-ui, sans-serif;
   --f-body:    'Inter', system-ui, sans-serif;
 
-  --radius: 6px;
-  --scan-opacity: 0.025;
+  --radius: 10px;
+  --scan-opacity: 0;
 }
 
 * { box-sizing: border-box; }
@@ -60,7 +60,7 @@ body {
   position: fixed;
   inset: 0;
   z-index: 998;
-  background: radial-gradient(ellipse at center, transparent 65%, rgba(8,7,10,0.35) 100%);
+  display: none;
 }
 
 @keyframes flicker {
@@ -81,7 +81,8 @@ h1, h2, h3, .display {
 
 .mono, .stat, .tag-order {
   font-family: var(--f-mono);
-  letter-spacing: 0.03em;
+  letter-spacing: 0;
+  font-weight: 600;
 }
 
 a { color: var(--red-glow); text-decoration: none; }
@@ -97,19 +98,18 @@ a:hover { text-decoration: underline; }
   background: var(--panel);
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  box-shadow: 0 2px 10px rgba(0,0,0,0.25);
+  box-shadow: none;
 }
 .panel-raised {
   background: var(--panel-raised);
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  box-shadow: 0 2px 10px rgba(0,0,0,0.25);
+  box-shadow: none;
 }
 
 .channel-bar {
   height: 3px;
-  background: linear-gradient(90deg, var(--red-deep), var(--red) 40%, var(--red-glow) 60%, var(--red-deep));
-  background-size: 200% 100%;
+  background: var(--red);
 }
 
 .btn {
@@ -125,17 +125,14 @@ a:hover { text-decoration: underline; }
   border-radius: var(--radius);
   transition: background 0.15s, color 0.15s, border-color 0.15s, transform 0.1s;
 }
-.btn:hover { background: var(--line); border-color: var(--static); transform: translateY(-1px); }
+.btn:hover { background: var(--line); border-color: var(--static); }
 .btn-primary {
-  background: linear-gradient(135deg, var(--red-glow), var(--red));
+  background: var(--red);
   border-color: var(--red);
-  color: #1a0808;
-  font-weight: 800;
-  letter-spacing: 0.03em;
-  text-transform: uppercase;
-  box-shadow: 0 3px 14px rgba(224,57,59,0.4);
+  color: #fff;
+  font-weight: 700;
 }
-.btn-primary:hover { filter: brightness(1.08); box-shadow: 0 4px 18px rgba(224,57,59,0.55); }
+.btn-primary:hover { filter: brightness(1.1); }
 .btn-ghost { border-color: var(--line); color: var(--bone-dim); background: transparent; }
 .btn-ghost:hover { border-color: var(--bone-dim); background: rgba(255,255,255,0.03); color: var(--bone); }
 .btn:disabled { opacity: 0.4; cursor: not-allowed; pointer-events: none; }
@@ -155,15 +152,14 @@ input:focus, select:focus, textarea:focus {
   border-color: var(--red);
 }
 label {
-  font-size: 12px;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
+  font-size: 13px;
+  font-weight: 600;
   color: var(--bone-dim);
 }
 
 ::-webkit-scrollbar { width: 10px; height: 10px; }
 ::-webkit-scrollbar-track { background: var(--void); }
-::-webkit-scrollbar-thumb { background: var(--red-deep); border-radius: 0; }
+::-webkit-scrollbar-thumb { background: var(--static); border-radius: 6px; }
 ::-webkit-scrollbar-thumb:hover { background: var(--red); }
 
 .dim { color: var(--bone-dim); }
@@ -172,9 +168,10 @@ label {
 .badge {
   display: inline-block;
   font-family: var(--f-mono);
-  font-size: 13px;
-  padding: 2px 8px;
-  border: 1px solid var(--red-deep);
+  font-size: 12px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--red);
   color: var(--red-glow);
   border-radius: var(--radius);
 }
