@@ -40,6 +40,14 @@
       </a>
     </div>
 
+    <div class="stats" id="stats"></div>
+
+    <div class="section-head"><h2>Rotaciones con más puntos</h2><a href="library.html">Ver biblioteca →</a></div>
+    <div class="top-grid" id="top-rotations"><p class="dim">Cargando…</p></div>
+
+    <div class="section-head"><h2>Últimas rotaciones</h2></div>
+    <div class="latest-list" id="latest-rotations"></div>
+
   </div>
 </section>
 
@@ -112,6 +120,37 @@ body { padding-bottom: 40px; }
 }
 .home-card-ch { font-size: 12px; font-weight: 800; color: var(--red); }
 .home-card h3 { margin: 6px 0 6px; font-size: 20px; }
+
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin: 18px 0 8px; }
+.stat { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; }
+.stat b { display: block; font-size: 26px; font-weight: 800; line-height: 1.1; }
+.stat span { font-size: 12px; font-weight: 700; color: var(--bone-dim); }
+.section-head { display: flex; align-items: baseline; justify-content: space-between; margin: 26px 0 12px; }
+.section-head h2 { font-size: 18px; margin: 0; }
+.section-head a { font-size: 13px; font-weight: 700; color: var(--red-glow); }
+.top-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: 14px; }
+.top-card { display: block; padding: 14px 16px; border-radius: 10px; border-left: 3px solid var(--red); color: var(--bone); transition: background .15s; }
+.top-card:hover { background: var(--panel-raised); text-decoration: none; }
+.top-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.top-title { font-size: 16px; font-weight: 800; }
+.top-sub { font-size: 12px; font-weight: 600; color: var(--bone-dim); margin-top: 2px; }
+.top-points { text-align: right; flex-shrink: 0; }
+.top-points b { display: block; font-size: 20px; font-weight: 800; color: var(--red-glow); line-height: 1.1; }
+.top-points span { font-size: 11px; font-weight: 700; color: var(--bone-dim); }
+.rank { display: inline-block; font-size: 11px; font-weight: 800; color: #fff; background: var(--red); border-radius: 999px; padding: 1px 8px; margin-right: 6px; }
+.pv { width: 100%; margin-top: 12px; border-collapse: separate; border-spacing: 4px; table-layout: fixed; }
+.pv th { padding: 0; text-align: left; font-size: 11px; font-weight: 800; color: var(--bone-dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pv th img { width: 18px; height: 18px; border-radius: 50%; object-fit: cover; vertical-align: middle; margin-right: 4px; }
+.pv td { padding: 0; vertical-align: top; }
+.pv td.pv-t { width: 22px; font-size: 11px; font-weight: 800; color: var(--bone-dim); padding-top: 5px; }
+.pv-pill { font-size: 11px; font-weight: 700; padding: 4px 6px; border-radius: 6px; background: var(--panel-raised); border: 1px solid var(--line); border-left: 3px solid var(--static); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pv-more { margin-top: 8px; font-size: 11px; font-weight: 700; color: var(--bone-dim); }
+.latest-list { display: flex; flex-direction: column; gap: 8px; }
+.latest-item { display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-radius: 10px; color: var(--bone); border-left: 3px solid var(--static); }
+.latest-item:hover { background: var(--panel-raised); text-decoration: none; }
+.latest-item .t { font-weight: 800; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.latest-item .m { font-size: 12px; font-weight: 600; color: var(--bone-dim); white-space: nowrap; }
+.latest-item .p { font-size: 13px; font-weight: 800; color: var(--red-glow); white-space: nowrap; }
 </style>
 </body>
 </html>
