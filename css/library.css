@@ -14,12 +14,13 @@
 
 .rotation-card {
   padding: 16px 18px;
+  border-radius: 10px;
   border-left: 3px solid var(--red-deep);
-  transition: border-color 0.15s, transform 0.15s;
+  transition: border-color 0.15s, background 0.15s;
 }
 .rotation-card:hover {
   border-left-color: var(--red);
-  transform: translateY(-2px);
+  background: var(--panel-raised);
 }
 .rotation-card-title {
   font-family: var(--f-display);

@@ -314,10 +314,8 @@
 .export-header-table td strong {
   display: block;
   color: var(--bone);
-  font-family: var(--f-mono);
-  text-transform: uppercase;
-  font-size: 11px;
-  letter-spacing: 0.04em;
+  font-weight: 700;
+  font-size: 12px;
   margin-bottom: 2px;
 }
 .export-header-table img.th-avatar {

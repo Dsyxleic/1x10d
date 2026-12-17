@@ -58,8 +58,7 @@ body:not([data-public-page]) {
   font-family: var(--f-body);
   font-weight: 600;
   font-size: 13px;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  font-weight: 700;
   color: var(--bone-dim);
   text-decoration: none;
   border-radius: 10px;
@@ -80,8 +79,9 @@ body:not([data-public-page]) {
 }
 .sidebar-nav a.active {
   color: var(--bone);
-  background: linear-gradient(135deg, rgba(224,57,59,0.22), rgba(224,57,59,0.04));
-  border-left-color: var(--red);
+  background: var(--panel-raised);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--red);
   font-weight: 800;
 }
 .sidebar-nav a.active::before { color: var(--red-glow); }
@@ -154,8 +154,7 @@ body:not([data-public-page]) {
   font-family: var(--f-mono);
   color: var(--red-glow);
   font-size: 14px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-weight: 700;
   position: relative;
 }
 .page-hero h1 {
@@ -163,9 +162,8 @@ body:not([data-public-page]) {
   margin-top: 8px;
   color: var(--bone);
   font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.01em;
-  font-size: 40px;
+  letter-spacing: -0.01em;
+  font-size: 36px;
   position: relative;
   padding-bottom: 10px;
 }
@@ -178,7 +176,6 @@ body:not([data-public-page]) {
   height: 4px;
   border-radius: 4px;
   background: var(--red);
-  box-shadow: 0 0 14px rgba(224,57,59,0.55);
 }
 .page-hero p {
   color: var(--bone-dim);
