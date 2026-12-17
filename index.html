@@ -25,40 +25,28 @@
 <section class="page-body">
   <div class="wrap">
 
-    <div class="ticker panel" id="ticker" aria-live="polite">
-      <div class="ticker-label">Novedades</div>
-      <div class="ticker-stage">
-        <div class="ticker-text" id="ticker-text"><span class="dim">Cargando…</span></div>
-        <div class="ticker-meta" id="ticker-meta"></div>
-      </div>
-      <div class="ticker-dots" id="ticker-dots"></div>
-    </div>
-
     <div class="home-grid">
       <a class="home-card panel" href="tactic-maker.html">
         <div class="home-card-ch">02</div>
         <h3>Constructor</h3>
-        <p>Monta la tabla de turnos de una rotación.</p>
       </a>
       <a class="home-card panel" href="library.html">
         <div class="home-card-ch">03</div>
         <h3>Biblioteca</h3>
-        <p>Todas las rotaciones guardadas.</p>
-      </a>
-      <a class="home-card panel" href="notes.html">
-        <div class="home-card-ch">04</div>
-        <h3>Notas</h3>
-        <p>Apuntes por carpeta o por personaje.</p>
       </a>
       <a class="home-card panel" href="settings.html">
-        <div class="home-card-ch">05</div>
+        <div class="home-card-ch">04</div>
         <h3>Ajustes</h3>
-        <p>Personajes, Personas, skills y jefes.</p>
       </a>
     </div>
 
   </div>
 </section>
+
+<div class="crawl" id="crawl">
+  <div class="crawl-label">Novedades</div>
+  <div class="crawl-window"><div class="crawl-track" id="crawl-track"><span class="dim">Cargando…</span></div></div>
+</div>
 
 <div id="site-footer"></div>
 
@@ -69,47 +57,40 @@
 <script>mountChrome('home');</script>
 
 <style>
-.ticker {
+.crawl {
+  position: fixed;
+  left: 240px; right: 0; bottom: 0;
+  z-index: 150;
+  display: flex;
+  align-items: stretch;
+  height: 40px;
+  background: var(--panel);
+  border-top: 2px solid var(--red);
+}
+.crawl-label {
+  flex-shrink: 0;
   display: flex;
   align-items: center;
-  gap: 18px;
-  padding: 18px 20px;
-  margin-bottom: 20px;
-  border-left: 3px solid var(--red);
-  min-height: 86px;
-}
-.ticker-label {
-  flex-shrink: 0;
-  font-size: 12px;
+  padding: 0 16px;
+  background: var(--red);
+  color: #fff;
+  font-size: 13px;
   font-weight: 800;
-  color: var(--red);
-  border: 1px solid var(--red);
-  background: rgba(224,57,59,0.12);
-  border-radius: 999px;
-  padding: 4px 12px;
 }
-.ticker-stage { flex: 1; min-width: 0; overflow: hidden; }
-.ticker-text {
-  font-size: 20px;
-  font-weight: 800;
-  line-height: 1.25;
-  transition: opacity 0.35s, transform 0.35s;
+.crawl-window { flex: 1; overflow: hidden; display: flex; align-items: center; }
+.crawl-track {
+  display: inline-flex;
+  white-space: nowrap;
+  will-change: transform;
+  animation: crawl var(--crawl-time, 40s) linear infinite;
 }
-.ticker-text.is-out { opacity: 0; transform: translateY(-8px); }
-.ticker-text.is-in { opacity: 0; transform: translateY(8px); }
-.ticker-meta { margin-top: 4px; font-size: 13px; font-weight: 600; color: var(--bone-dim); }
-.ticker-dots { display: flex; gap: 5px; flex-shrink: 0; }
-.ticker-dots i {
-  width: 6px; height: 6px; border-radius: 50%;
-  background: var(--static);
-  transition: background 0.2s, transform 0.2s;
-}
-.ticker-dots i.on { background: var(--red); transform: scale(1.35); }
-@media (max-width: 700px) {
-  .ticker { flex-wrap: wrap; }
-  .ticker-dots { display: none; }
-  .ticker-text { font-size: 17px; }
-}
+.crawl:hover .crawl-track { animation-play-state: paused; }
+.crawl-item { font-size: 14px; font-weight: 700; padding-right: 8px; }
+.crawl-item b { color: var(--red-glow); font-weight: 800; margin-right: 6px; }
+.crawl-sep { color: var(--red); padding: 0 22px 0 14px; font-weight: 800; }
+@keyframes crawl { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@media (max-width: 900px) { .crawl { left: 0; } }
+body { padding-bottom: 40px; }
 
 .home-grid {
   display: grid;
@@ -131,7 +112,6 @@
 }
 .home-card-ch { font-size: 12px; font-weight: 800; color: var(--red); }
 .home-card h3 { margin: 6px 0 6px; font-size: 20px; }
-.home-card p { margin: 0; font-size: 13px; font-weight: 500; color: var(--bone-dim); line-height: 1.4; }
 </style>
 </body>
 </html>

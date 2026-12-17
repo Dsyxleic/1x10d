@@ -18,63 +18,34 @@ const TYPE_LABELS = {
   persona: "Persona",
   rotation: "Rotación",
   build: "Build",
-  note: "Nota",
 };
 
-let TICKER_TIMER = null;
-
-function showTickerItem(items, i) {
-  const textEl = document.getElementById("ticker-text");
-  const metaEl = document.getElementById("ticker-meta");
-  const dots = document.querySelectorAll("#ticker-dots i");
-  textEl.classList.add("is-out");
-  setTimeout(() => {
-    const a = items[i];
-    textEl.textContent = `${TYPE_LABELS[a.type] || a.type}: ${a.label}`;
-    metaEl.textContent = timeAgo(a.created_at);
-    dots.forEach((d, k) => d.classList.toggle("on", k === i));
-    textEl.classList.remove("is-out");
-    textEl.classList.add("is-in");
-    requestAnimationFrame(() => requestAnimationFrame(() => textEl.classList.remove("is-in")));
-  }, 350);
-}
-
 async function loadActivity() {
-  const textEl = document.getElementById("ticker-text");
-  const metaEl = document.getElementById("ticker-meta");
-  const dotsEl = document.getElementById("ticker-dots");
+  const track = document.getElementById("crawl-track");
 
   const { data, error } = await sb
     .from("activity_log")
     .select("*")
     .order("created_at", { ascending: false })
-    .limit(10);
+    .limit(15);
 
-  if (error || !data || data.length === 0) {
-    textEl.innerHTML = `<span class="dim">Todavía no hay cambios registrados.</span>`;
-    metaEl.textContent = "";
+  const items = (data || []).filter((a) => a.type !== "note");
+  if (error || items.length === 0) {
+    track.innerHTML = `<span class="dim">Todavía no hay cambios registrados.</span>`;
+    track.style.animation = "none";
     return;
   }
 
-  const items = data;
-  dotsEl.innerHTML = items.map(() => "<i></i>").join("");
-  let i = 0;
-  textEl.textContent = `${TYPE_LABELS[items[0].type] || items[0].type}: ${items[0].label}`;
-  metaEl.textContent = timeAgo(items[0].created_at);
-  dotsEl.firstChild.classList.add("on");
-
-  if (TICKER_TIMER) clearInterval(TICKER_TIMER);
-  if (items.length < 2) return;
-  const start = () => {
-    TICKER_TIMER = setInterval(() => {
-      i = (i + 1) % items.length;
-      showTickerItem(items, i);
-    }, 4000);
-  };
-  start();
-  const box = document.getElementById("ticker");
-  box.onmouseenter = () => clearInterval(TICKER_TIMER);
-  box.onmouseleave = start;
+  const one = items
+    .map(
+      (a) =>
+        `<span class="crawl-item"><b>${escapeHtmlHome(TYPE_LABELS[a.type] || a.type)}</b>${escapeHtmlHome(a.label)} · ${timeAgo(a.created_at)}</span><span class="crawl-sep">◆</span>`
+    )
+    .join("");
+  // se duplica para que el bucle sea continuo (el desplazamiento llega justo al 50%)
+  track.innerHTML = one + one;
+  const half = track.scrollWidth / 2;
+  track.style.setProperty("--crawl-time", Math.max(20, Math.round(half / 70)) + "s");
 }
 
 document.addEventListener("DOMContentLoaded", () => {

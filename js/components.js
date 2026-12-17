@@ -6,8 +6,7 @@ function renderHeader(activePage) {
     { href: "index.html", ch: "01", label: "Inicio", key: "home" },
     { href: "tactic-maker.html", ch: "02", label: "Constructor", key: "maker" },
     { href: "library.html", ch: "03", label: "Biblioteca", key: "library" },
-    { href: "notes.html", ch: "04", label: "Notas", key: "notes" },
-    { href: "settings.html", ch: "05", label: "Ajustes", key: "settings" },
+    { href: "settings.html", ch: "04", label: "Ajustes", key: "settings" },
   ];
 
   el.innerHTML = `
@@ -34,22 +33,7 @@ function renderHeader(activePage) {
 
 function renderFooter() {
   const el = document.getElementById("site-footer");
-  if (!el) return;
-
-  el.innerHTML = `
-    <footer class="site-footer">
-      <div class="wrap">
-        <div class="footer-brand">
-          <img src="assets/brand.png" alt="" class="footer-brand-img" onerror="this.style.display='none'" />
-          1x10d — uso personal
-        </div>
-        <div class="footer-credits">
-          <span><span class="label">Discord</span>1x10d</span>
-          <span><span class="label">Correo</span>dsyxleic24@gmail.com</span>
-        </div>
-      </div>
-    </footer>
-  `;
+  if (el) el.innerHTML = "";
 }
 
 function mountChrome(activePage) {
