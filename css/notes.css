@@ -20,12 +20,12 @@
   justify-content: space-between;
   padding: 8px 10px;
   cursor: pointer;
-  font-family: var(--f-mono);
   font-size: 13px;
+  font-weight: 700;
   color: var(--bone-dim);
-  border-left: 3px solid transparent;
+  border-radius: 8px;
 }
-.folder-head:hover { color: var(--bone); border-left-color: var(--red-deep); }
+.folder-head:hover { color: var(--bone); background: var(--panel-raised); }
 .folder-head .folder-name { display: flex; align-items: center; gap: 6px; }
 .folder-head .folder-del {
   opacity: 0;
@@ -44,16 +44,18 @@
   font-size: 13px;
   color: var(--bone-dim);
   cursor: pointer;
+  border-radius: 8px;
   border-left: 3px solid transparent;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
-.note-item:hover { color: var(--bone); }
+.note-item:hover { color: var(--bone); background: var(--panel-raised); }
 .note-item.is-active {
   color: var(--bone);
   border-left-color: var(--red);
   background: rgba(224,57,59,0.14);
+  font-weight: 700;
 }
 
 .notes-editor { padding: 18px; min-height: 460px; }

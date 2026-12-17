@@ -46,7 +46,7 @@
   border-style: dashed;
 }
 .rotation-card-meta {
-  font-family: var(--f-mono);
+  font-weight: 600;
   font-size: 13px;
   color: var(--bone-dim);
   display: flex;

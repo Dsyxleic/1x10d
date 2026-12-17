@@ -115,8 +115,8 @@ body:not([data-public-page]) {
   justify-content: space-between;
 }
 .footer-brand {
-  font-family: var(--f-mono);
   font-size: 13px;
+  font-weight: 600;
   color: var(--bone-dim);
   display: flex;
   align-items: center;
@@ -126,68 +126,49 @@ body:not([data-public-page]) {
 .footer-credits {
   display: flex;
   gap: 22px;
-  font-family: var(--f-mono);
-  font-size: 14px;
+  font-size: 13px;
+  font-weight: 600;
   color: var(--bone-dim);
   flex-wrap: wrap;
 }
 .footer-credits span.label {
-  color: var(--red-deep);
-  margin-right: 4px;
+  color: var(--red);
+  margin-right: 6px;
 }
 
 .page-hero {
-  padding: 40px 0 24px;
+  padding: 22px 0 16px;
   border-bottom: 1px solid var(--line);
-  position: relative;
-  overflow: hidden;
 }
-.page-hero::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-image: radial-gradient(rgba(255,255,255,0.05) 1px, transparent 1px);
-  background-size: 10px 10px;
-  pointer-events: none;
-}
+.page-hero .wrap { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
 .page-hero .eyebrow {
-  font-family: var(--f-mono);
-  color: var(--red-glow);
-  font-size: 14px;
+  order: 2;
+  font-size: 12px;
   font-weight: 700;
-  position: relative;
+  color: var(--bone-dim);
+  border: 1px solid var(--line);
+  background: var(--panel);
+  border-radius: 999px;
+  padding: 3px 12px;
 }
 .page-hero h1 {
-  display: inline-block;
-  margin-top: 8px;
+  order: 1;
   color: var(--bone);
   font-weight: 800;
   letter-spacing: -0.01em;
-  font-size: 36px;
-  position: relative;
-  padding-bottom: 10px;
-}
-.page-hero h1::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  bottom: 0;
-  width: 64px;
-  height: 4px;
-  border-radius: 4px;
-  background: var(--red);
+  font-size: 26px;
 }
 .page-hero p {
+  order: 3;
+  flex-basis: 100%;
   color: var(--bone-dim);
   max-width: 640px;
-  margin-top: 14px;
-  font-size: 15px;
+  font-size: 14px;
   line-height: 1.5;
-  position: relative;
 }
 
 .page-body {
-  padding: 32px 0 20px;
+  padding: 20px 0 20px;
 }
 
 @keyframes staticPulse {
